@@ -1,0 +1,342 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Villa 11 | Progetto interattivo</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f0ede7;color:#332f2b;font:15px system-ui,Arial,sans-serif}header{padding:20px 24px 12px;background:#fff;border-bottom:1px solid #d5d0c8}h1{font-size:23px;margin:0 0 7px;letter-spacing:-.4px}p{margin:7px 0;color:#6b655c;line-height:1.45}button{padding:9px 14px;border:1px solid #c9c4ba;border-radius:7px;background:white;cursor:pointer;margin:4px 5px 4px 0;color:#332f2b;font:600 14px system-ui}button.active,button.primary{background:#49443d;color:white;border-color:#49443d}button:disabled{opacity:.42;cursor:default}.tools{display:flex;flex-wrap:wrap;align-items:center;gap:3px}.sep{width:1px;height:28px;background:#ddd5cb;margin:0 7px}main{padding:16px;overflow:auto}#plan svg{display:block;width:100%;height:auto;min-width:720px;box-shadow:0 2px 12px #0001;touch-action:none}.movable{cursor:grab}.movable:active{cursor:grabbing}.selected{filter:drop-shadow(0 0 2.5px #407caf)}#status{font-weight:600;color:#514a40}small{display:block;color:#716b63;padding:0 24px 16px}.tabs{margin:8px 0}.tabs button{padding:10px 18px}.note{font-size:12px;color:#77716a}</style></head><body><header><h1>Villa 11 — Progetto interattivo</h1><p>Bianco lucido · rovere · tortora</p><div class="tabs"><button id="zen" class="active" aria-pressed="true">Vista zenitale</button><button id="tech" aria-pressed="false">Pianta quotata</button></div><div class="tools"><button class="primary" id="png">Esporta PNG</button><button id="svg">Esporta SVG</button><span class="sep"></span><button id="left" disabled>← 5 cm</button><button id="right" disabled>5 cm →</button><button id="up" disabled>↑ 5 cm</button><button id="down" disabled>↓ 5 cm</button><button id="reset">Ripristina arredi</button></div><p id="status" role="status">Seleziona un arredo per spostarlo.</p><p class="note">Trascina un arredo oppure usa i pulsanti da 5 cm. Le modifiche si riflettono in entrambe le viste. Le quote iniziali dei passaggi vengono nascoste dopo uno spostamento. Nessun controllo automatico delle collisioni.</p></header><main><div id="plan"></div></main><small>Progetto di arredo indicativo: geometria ricostruita dalla planimetria del costruttore, da confermare in CAD e con le schede di installazione degli apparecchi.</small><template id="zen-template"><svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1600" viewBox="-53 -95 1200 800" font-family="Arial, sans-serif" style="background:#f7f5f0">
+<defs><pattern id="oakfloor" x="0" y="0" width="240" height="22" patternUnits="userSpaceOnUse"><rect width="240" height="22" fill="#e0d4c3"/><rect y="0" width="240" height="11" fill="#e5dac9"/><path d="M0 0 H240 M0 11 H240 M0 22 H240 M0 0 V11 M120 11 V22" fill="none" stroke="#c5b5a0" stroke-opacity=".36" stroke-width=".45"/></pattern><linearGradient id="whiteGloss" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="42%" stop-color="#fafafa"/><stop offset="52%" stop-color="#eeeeec"/><stop offset="65%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e1e1df"/></linearGradient><linearGradient id="blackTop" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#404244"/><stop offset="50%" stop-color="#2b2c2d"/><stop offset="100%" stop-color="#1c1d1e"/></linearGradient><linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#b18f6d"/><stop offset="45%" stop-color="#a98561"/><stop offset="100%" stop-color="#96714d"/></linearGradient><linearGradient id="fabric" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d1c7bb"/><stop offset="55%" stop-color="#bbb0a2"/><stop offset="100%" stop-color="#aa9e8e"/></linearGradient><linearGradient id="stone" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ece2d2"/><stop offset="55%" stop-color="#dcd0bf"/><stop offset="100%" stop-color="#d0bfa9"/></linearGradient></defs>
+<rect x="-53" y="-95" width="1200" height="800" fill="#f7f5f0"/><text x="-23" y="-60" fill="#33302d" font-size="24" font-weight="700">VILLA 11  /  VISTA ZENITALE</text><text x="-23" y="-38" fill="#77716a" font-size="12">Proiezione ortografica a 90° · ingombri della pianta tecnica · finitura bianco lucido</text><rect x="0" y="0" width="1094" height="649" rx="0" fill="url(#oakfloor)" stroke="none" stroke-width="0"/>
+<rect x="908" y="0" width="186" height="284" rx="0" fill="#ddd8d0" stroke="none" stroke-width="0"/>
+<rect x="447" y="413" width="200" height="236" rx="0" fill="#dedbd4" stroke="none" stroke-width="0"/>
+<rect x="784" y="431" width="310" height="218" rx="0" fill="#d7cdbf" stroke="none" stroke-width="0"/>
+<rect x="908" y="296" width="186" height="124" rx="0" fill="url(#oakfloor)" stroke="none" stroke-width="0"/>
+<rect x="101" y="326" width="326" height="286" rx="3" fill="#d6cbb9" stroke="#c8bda9" stroke-width="0.8" opacity="0.56"/><rect x="107" y="76" width="220" height="192" rx="3" fill="#d6cbb9" stroke="#c8bda9" stroke-width="0.8" opacity="0.56"/><rect x="-23" y="-24" width="769" height="24" rx="0" fill="#504c48" stroke="none" stroke-width="0"/>
+<rect x="826" y="-24" width="130" height="24" rx="0" fill="#504c48" stroke="none" stroke-width="0"/>
+<rect x="1036" y="-24" width="81" height="24" rx="0" fill="#504c48" stroke="none" stroke-width="0"/>
+<rect x="1094" y="0" width="23" height="673" rx="0" fill="#504c48" stroke="none" stroke-width="0"/>
+<rect x="-23" y="649" width="1117" height="24" rx="0" fill="#504c48" stroke="none" stroke-width="0"/>
+<rect x="-23" y="0" width="23" height="78" rx="0" fill="#504c48" stroke="none" stroke-width="0"/>
+<rect x="-23" y="568" width="23" height="81" rx="0" fill="#504c48" stroke="none" stroke-width="0"/>
+<rect x="-23" y="78" width="23" height="490" rx="0" fill="#e0e6e3" stroke="#81918c" stroke-width="1"/>
+<path d="M-16 78 V568 M-8 78 V568" stroke="#81918c" stroke-width="1" fill="none"/>
+<rect x="746" y="-24" width="80" height="24" rx="0" fill="#e0e6e3" stroke="#81918c" stroke-width="1"/>
+<path d="M746 -17 H826 M746 -8 H826" stroke="#81918c" stroke-width="1" fill="none"/>
+<rect x="956" y="-24" width="80" height="24" rx="0" fill="#e0e6e3" stroke="#81918c" stroke-width="1"/>
+<path d="M956 -17 H1036 M956 -8 H1036" stroke="#81918c" stroke-width="1" fill="none"/>
+<path d="M0 78 H100 A100 100 0 0 1 0 178 M0 568 H100 A100 100 0 0 0 0 468" stroke="#82928d" stroke-width="1.25" fill="none"/>
+<path d="M746 0 V80 A80 80 0 0 0 826 0 M956 0 V80 A80 80 0 0 0 1036 0" stroke="#82928d" stroke-width="1.25" fill="none"/>
+<rect x="894" y="0" width="14" height="314" rx="0" fill="#77716a" stroke="none" stroke-width="0"/>
+<rect x="908" y="284" width="2" height="12" rx="0" fill="#77716a" stroke="none" stroke-width="0"/>
+<rect x="1000" y="284" width="94" height="12" rx="0" fill="#77716a" stroke="none" stroke-width="0"/>
+<path d="M908 284 V200 A84 84 0 0 1 992 284" stroke="#99958c" stroke-width="1.1" fill="none"/>
+<rect x="434" y="399" width="13" height="250" rx="0" fill="#77716a" stroke="none" stroke-width="0"/>
+<rect x="434" y="399" width="238" height="14" rx="0" fill="#77716a" stroke="none" stroke-width="0"/>
+<rect x="647" y="413" width="16" height="61" fill="#77716a" stroke="none" stroke-width="0" rx="0"/><rect x="647" y="554" width="16" height="95" fill="#77716a" stroke="none" stroke-width="0" rx="0"/><rect x="650" y="557" width="10" height="85" fill="#d7c7b1" stroke="#b49a7b" stroke-width="1" rx="0" stroke-dasharray="4 3"/><path d="M655 474 V554" fill="none" stroke="#a98d70" stroke-width="2" stroke-dasharray="5 4"/><rect x="758" y="399" width="150" height="14" rx="0" fill="#77716a" stroke="none" stroke-width="0"/>
+<rect x="894" y="392" width="14" height="28" rx="0" fill="#77716a" stroke="none" stroke-width="0"/>
+<rect x="784" y="420" width="310" height="11" rx="0" fill="#77716a" stroke="none" stroke-width="0"/>
+<rect x="779" y="431" width="5" height="10" fill="#77716a"/><rect x="779" y="522" width="5" height="18" fill="#77716a"/><rect x="784" y="540" width="210" height="8" rx="0" fill="#79736b" stroke="none" stroke-width="0"/>
+<path d="M793 431 V540" stroke="#a8a39a" fill="none" stroke-width="1" stroke-dasharray="5 4"/><path d="M793 548 V649" stroke="#9b968d" fill="none" stroke-width="1.2"/><path d="M821 431 V540" stroke="#a8a39a" fill="none" stroke-width="1" stroke-dasharray="5 4"/><path d="M821 548 V649" stroke="#9b968d" fill="none" stroke-width="1.2"/><path d="M849 431 V540" stroke="#a8a39a" fill="none" stroke-width="1" stroke-dasharray="5 4"/><path d="M849 548 V649" stroke="#9b968d" fill="none" stroke-width="1.2"/><path d="M877 431 V540" stroke="#a8a39a" fill="none" stroke-width="1" stroke-dasharray="5 4"/><path d="M877 548 V649" stroke="#9b968d" fill="none" stroke-width="1.2"/><path d="M905 431 V540" stroke="#a8a39a" fill="none" stroke-width="1" stroke-dasharray="5 4"/><path d="M905 548 V649" stroke="#9b968d" fill="none" stroke-width="1.2"/><path d="M933 431 V540" stroke="#a8a39a" fill="none" stroke-width="1" stroke-dasharray="5 4"/><path d="M933 548 V649" stroke="#9b968d" fill="none" stroke-width="1.2"/><path d="M961 431 V540" stroke="#a8a39a" fill="none" stroke-width="1" stroke-dasharray="5 4"/><path d="M961 548 V649" stroke="#9b968d" fill="none" stroke-width="1.2"/><path d="M989 431 V540" stroke="#a8a39a" fill="none" stroke-width="1" stroke-dasharray="5 4"/><path d="M989 548 V649" stroke="#9b968d" fill="none" stroke-width="1.2"/><path d="M994 548 L1094 649 M994 540 L1094 431 M994 544 H1094" stroke="#8c877e" stroke-width="1.2" fill="none"/>
+<path d="M784 441 H865 A81 81 0 0 1 784 522" stroke="#99958c" stroke-width="1.1" fill="none"/>
+<rect x="916" y="26" width="44" height="74" rx="2" fill="#fff" stroke="#9ba4a3" stroke-width="1.2"/>
+<rect x="923" y="33" width="30" height="44" rx="3" fill="#eaf1f1" stroke="#9ba4a3" stroke-width="1"/>
+<rect x="1084" y="34" width="10" height="28" rx="2" fill="#fff" stroke="#a0a8a6" stroke-width="1"/>
+<ellipse cx="1068" cy="48" rx="23" ry="15" fill="#fff" stroke="#9ba4a3" stroke-width="1"/>
+<rect x="1084" y="91" width="10" height="28" rx="2" fill="#fff" stroke="#a0a8a6" stroke-width="1"/>
+<ellipse cx="1068" cy="105" rx="23" ry="15" fill="#fff" stroke="#9ba4a3" stroke-width="1"/>
+<rect x="1014" y="188" width="80" height="96" rx="0" fill="#c6ccc8" stroke="#8da4a8" stroke-width="1.3"/>
+<circle cx="1054" cy="208" r="3" fill="#8da4a8" stroke="#746b60" stroke-width="1"/>
+<g id="scarpiera" class="movable" data-label="Scarpiera 110 x 30 cm"><title>Scarpiera 110 x 30 cm</title><rect x="1064" y="301" width="30" height="110" rx="2" fill="url(#wood)" stroke="#72553c" stroke-width="1.5"/><path d="M1064 328.5 H1094" stroke="#d4c0a5" stroke-width="1" fill="none"/><path d="M1064 356 H1094" stroke="#d4c0a5" stroke-width="1" fill="none"/><path d="M1064 383.5 H1094" stroke="#d4c0a5" stroke-width="1" fill="none"/></g><g id="lavatrice_asciugatrice" class="movable" data-label="Lavatrice + asciugatrice in colonna 65 x 70 cm"><title>Lavatrice + asciugatrice in colonna 65 x 70 cm</title><rect x="449" y="414" width="65" height="70" fill="#ededeb" stroke="#a3a39c" stroke-width="1" rx="1.5"/><rect x="453" y="418" width="57" height="62" fill="url(#whiteGloss)" stroke="#d1d1ce" stroke-width="0.8" rx="1"/></g><g id="lavatoio_cesta" class="movable" data-label="Lavatoio 60 x 50 cm, cesta ventilata sottostante"><title>Lavatoio 60 x 50 cm, cesta ventilata sottostante</title><rect x="514" y="414" width="60" height="50" fill="#c7b8a4" stroke="#8f887d" stroke-width="1" rx="1"/><rect x="519" y="421" width="50" height="37" fill="#fafbf9" stroke="#9da39a" stroke-width="1" rx="3"/><rect x="524" y="425" width="40" height="28" fill="#e9eeeb" stroke="#9da39a" stroke-width="0.8" rx="3"/><circle cx="544" cy="439" r="2.1" fill="#87958f"/></g><g id="armadio_lavanderia" class="movable" data-label="Armadio 70 x 50 cm: 30 cm attrezzi e 40 cm stendino pieghevole"><title>Armadio 70 x 50 cm: 30 cm attrezzi e 40 cm stendino pieghevole</title><rect x="574" y="414" width="70" height="50" fill="url(#stone)" stroke="#9c9488" stroke-width="1" rx="1"/></g><rect x="474" y="590" width="70" height="59" rx="0" fill="#f4f6f1" stroke="#9da39a" stroke-width="1.2"/>
+<circle cx="600" cy="609" r="39" fill="#f4f6f1" stroke="#9da39a" stroke-width="1.2"/>
+<g id="libreria" class="movable" data-label="Libreria a L 330 x 100 cm, profondita 30 cm"><title>Libreria a L 330 x 100 cm, profondita 30 cm</title>
+<path d="M50 0 H380 V100 H350 V30 H50 Z" fill="url(#whiteGloss)" stroke="#bab9b4" stroke-width="1.3" stroke-linejoin="round"/></g>
+<g id="tavolo" class="movable" data-label="Tavolo 180 x 90 cm con sei sedie"><title>Tavolo 180 x 90 cm con sei sedie</title>
+<rect x="125" y="125" width="180" height="90" rx="4" fill="url(#wood)" stroke="#75583e" stroke-width="1.6"/>
+<rect x="134" y="80" width="42" height="45" rx="6" fill="url(#fabric)" stroke="#797169" stroke-width="1"/>
+<rect x="134" y="215" width="42" height="45" rx="6" fill="url(#fabric)" stroke="#797169" stroke-width="1"/>
+<rect x="194" y="80" width="42" height="45" rx="6" fill="url(#fabric)" stroke="#797169" stroke-width="1"/>
+<rect x="194" y="215" width="42" height="45" rx="6" fill="url(#fabric)" stroke="#797169" stroke-width="1"/>
+<rect x="254" y="80" width="42" height="45" rx="6" fill="url(#fabric)" stroke="#797169" stroke-width="1"/>
+<rect x="254" y="215" width="42" height="45" rx="6" fill="url(#fabric)" stroke="#797169" stroke-width="1"/>
+<ellipse cx="215" cy="170" rx="16" ry="12" fill="#dbc9b4" stroke="#9b8a73" stroke-width=".7"/><circle cx="210" cy="165" r="5" fill="#f1eee2" stroke="#d9d3be" stroke-width=".4"/><circle cx="219" cy="166" r="5" fill="#f1eee2" stroke="#d9d3be" stroke-width=".4"/><circle cx="214" cy="173" r="5" fill="#f1eee2" stroke="#d9d3be" stroke-width=".4"/><circle cx="222" cy="174" r="4" fill="#f1eee2" stroke="#d9d3be" stroke-width=".4"/><circle cx="207" cy="174" r="4" fill="#f1eee2" stroke="#d9d3be" stroke-width=".4"/></g>
+<g id="divano1" class="movable" data-label="Divano 3 posti 230 x 90 cm"><title>Divano 3 posti 230 x 90 cm</title>
+<rect x="105" y="335" width="230" height="90" rx="8" fill="#a19a91" stroke="#6b655f" stroke-width="1.6"/>
+<rect x="113" y="341" width="214" height="16" rx="4" fill="#827a70" stroke="#6b655f" stroke-width="1"/>
+<rect x="113" y="360" width="70" height="56" rx="5" fill="url(#fabric)" stroke="#8c837a" stroke-width="1"/>
+<rect x="184" y="360" width="70" height="56" rx="5" fill="url(#fabric)" stroke="#8c837a" stroke-width="1"/>
+<rect x="255" y="360" width="70" height="56" rx="5" fill="url(#fabric)" stroke="#8c837a" stroke-width="1"/>
+</g>
+<g id="divano2" class="movable" data-label="Divano 2 posti 180 x 90 cm"><title>Divano 2 posti 180 x 90 cm</title>
+<rect x="339" y="430" width="90" height="180" rx="8" fill="#a19a91" stroke="#6b655f" stroke-width="1.6"/>
+<rect x="410" y="438" width="12" height="164" rx="4" fill="#827a70" stroke="#6b655f" stroke-width="1"/>
+<rect x="347" y="438" width="60" height="80" rx="5" fill="url(#fabric)" stroke="#8c837a" stroke-width="1"/>
+<rect x="347" y="520" width="60" height="80" rx="5" fill="url(#fabric)" stroke="#8c837a" stroke-width="1"/>
+</g>
+<g id="tavolino" class="movable" data-label="Tavolino 110 x 45 cm"><title>Tavolino 110 x 45 cm</title>
+<rect x="164" y="484" width="110" height="45" rx="22" fill="url(#wood)" stroke="#75583e" stroke-width="1.2"/>
+</g>
+<g id="tv" class="movable" data-label="Mobile TV 200 x 30 cm"><title>Mobile TV 200 x 30 cm</title>
+<rect x="120" y="619" width="200" height="30" rx="0" fill="url(#wood)" stroke="#75583e" stroke-width="1.3"/>
+<rect x="139" y="637" width="162" height="7" rx="2" fill="#2c2b2a" stroke="none" stroke-width="0"/>
+</g>
+<g id="dispensa1" class="movable" data-label="Dispensa 1 60 x 60 cm"><title>Dispensa 1 60 x 60 cm</title>
+<rect x="380" y="0" width="60" height="60" fill="url(#whiteGloss)" stroke="#b9b8b2" stroke-width="1.2" rx="0"/></g>
+<g id="dispensa2" class="movable" data-label="Dispensa 2 60 x 60 cm"><title>Dispensa 2 60 x 60 cm</title>
+<rect x="440" y="0" width="60" height="60" fill="url(#whiteGloss)" stroke="#b9b8b2" stroke-width="1.2" rx="0"/></g>
+<g id="dispensa3" class="movable" data-label="Dispensa 3 60 x 60 cm"><title>Dispensa 3 60 x 60 cm</title>
+<rect x="500" y="0" width="60" height="60" fill="url(#whiteGloss)" stroke="#b9b8b2" stroke-width="1.2" rx="0"/></g>
+<g id="frigo" class="movable" data-label="Frigorifero nero 91,2 x 71,6 cm; vano 102 x 77 cm"><title>Frigorifero nero 91,2 x 71,6 cm; vano 102 x 77 cm</title>
+<rect x="620" y="0" width="102" height="77" fill="#e8e4dc" stroke="#9f998d" stroke-width="0.8" rx="0"/><rect x="625.4" y="5.4" width="91.2" height="71.6" fill="url(#blackTop)" stroke="#171819" stroke-width="1.2" rx="1.8"/></g>
+<g id="forni" class="movable" data-label="Colonna nera forno + microonde 60 x 60 cm"><title>Colonna nera forno + microonde 60 x 60 cm</title>
+<rect x="560" y="0" width="60" height="60" fill="url(#blackTop)" stroke="#18191a" stroke-width="1.3" rx="0"/></g>
+<g id="basi" class="movable" data-label="Basi 304 x 60 cm: lavello 90, lavastoviglie 60, cassettoni 90, zona caffe 60, finiture 4"><title>Basi 304 x 60 cm: lavello 90, lavastoviglie 60, cassettoni 90, zona caffe 60, finiture 4</title><rect x="834" y="8" width="60" height="304" fill="url(#stone)" stroke="#75583e" rx="0" stroke-width="1.5"/><rect x="839" y="12" width="50" height="86" fill="#d8dfdf" stroke="#899b9b" rx="4" stroke-width="1.2"/><rect x="842.75" y="14.5" width="42.5" height="43.2" fill="#eef4f3" stroke="#899b9b" rx="4" stroke-width="1"/><rect x="845.8" y="61.5" width="36.4" height="34.1" fill="#eef4f3" stroke="#899b9b" rx="4" stroke-width="1"/><circle cx="864" cy="36" r="3.0" fill="#a8b1b1" stroke="#899b9b" stroke-width=".7"/><circle cx="864" cy="78" r="3.0" fill="#a8b1b1" stroke="#899b9b" stroke-width=".7"/><rect x="852" y="257" width="35" height="25" rx="3" fill="#303234" stroke="#171b1b" stroke-width="1.1"/><rect x="852" y="261" width="10" height="17" rx="2" fill="#7f8380"/><circle cx="858" cy="269.5" r="4.5" fill="#e8e1d5" stroke="#aaa69b" stroke-width="0.6"/></g><g id="isola" class="movable" data-label="Isola 190 x 95 cm con induzione 83 x 52 cm"><title>Isola 190 x 95 cm con induzione 83 x 52 cm</title>
+<rect x="530" y="172" width="190" height="95" rx="4" fill="url(#wood)" stroke="#75583e" stroke-width="1.6"/>
+<rect x="625" y="181" width="83" height="52" rx="3" fill="#2c2b2a" stroke="#111" stroke-width="1.2"/><circle cx="645" cy="194" r="9" fill="none" stroke="#c2c7c6" stroke-width="1.15"/><circle cx="645" cy="220" r="9" fill="none" stroke="#c2c7c6" stroke-width="1.15"/><circle cx="688" cy="194" r="9" fill="none" stroke="#c2c7c6" stroke-width="1.15"/><circle cx="688" cy="220" r="9" fill="none" stroke="#c2c7c6" stroke-width="1.15"/><rect x="662" y="188" width="9" height="37" rx="1" fill="#181919" stroke="#a8adaa" stroke-width="0.8"/><path d="M664 191 H669" stroke="#858b89" stroke-width="0.7"/><path d="M664 195 H669" stroke="#858b89" stroke-width="0.7"/><path d="M664 199 H669" stroke="#858b89" stroke-width="0.7"/><path d="M664 203 H669" stroke="#858b89" stroke-width="0.7"/><path d="M664 207 H669" stroke="#858b89" stroke-width="0.7"/><path d="M664 211 H669" stroke="#858b89" stroke-width="0.7"/><path d="M664 215 H669" stroke="#858b89" stroke-width="0.7"/><path d="M664 219 H669" stroke="#858b89" stroke-width="0.7"/><path d="M664 223 H669" stroke="#858b89" stroke-width="0.7"/></g>
+<g id="sgabello1" class="movable" data-label="Sgabello 1"><title>Sgabello 1</title>
+<path d="M540 267 V273 Q540 282 549 282 H571 Q580 282 580 273 V267" fill="url(#fabric)" stroke="#797169" stroke-width="1.2"/>
+</g>
+<g id="sgabello2" class="movable" data-label="Sgabello 2"><title>Sgabello 2</title>
+<path d="M605 267 V273 Q605 282 614 282 H636 Q645 282 645 273 V267" fill="url(#fabric)" stroke="#797169" stroke-width="1.2"/>
+</g>
+<g id="sgabello3" class="movable" data-label="Sgabello 3"><title>Sgabello 3</title>
+<path d="M670 267 V273 Q670 282 679 282 H701 Q710 282 710 273 V267" fill="url(#fabric)" stroke="#797169" stroke-width="1.2"/>
+</g>
+</svg></template><template id="tech-template"><svg xmlns="http://www.w3.org/2000/svg" width="1450" height="1065" viewBox="-95 -145 1450 1065" font-family="Arial, sans-serif" style="background:#ffffff">
+<defs><pattern id="oakfloor" x="0" y="0" width="240" height="22" patternUnits="userSpaceOnUse"><rect width="240" height="22" fill="#e0d4c3"/><rect y="0" width="240" height="11" fill="#e5dac9"/><path d="M0 0 H240 M0 11 H240 M0 22 H240 M0 0 V11 M120 11 V22" fill="none" stroke="#c5b5a0" stroke-opacity=".36" stroke-width=".45"/></pattern></defs>
+<rect x="-95" y="-145" width="1450" height="1065" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="-50" y="-103" font-size="28" fill="#2c2926" font-weight="700" text-anchor="start">VILLA 11  /  PIANO TERRA</text>
+<text x="-50" y="-77" font-size="15" fill="#666960" font-weight="400" text-anchor="start">Bianco lucido, rovere e tortora | Isola con induzione | Lavanderia attrezzata con porta a scomparsa</text>
+<rect x="0" y="0" width="1094" height="649" rx="0" fill="url(#oakfloor)" stroke="none" stroke-width="0"/>
+<rect x="908" y="0" width="186" height="284" rx="0" fill="#ddd8d0" stroke="none" stroke-width="0"/>
+<rect x="447" y="413" width="200" height="236" rx="0" fill="#dedbd4" stroke="none" stroke-width="0"/>
+<rect x="784" y="431" width="310" height="218" rx="0" fill="#d7cdbf" stroke="none" stroke-width="0"/>
+<rect x="908" y="296" width="186" height="124" rx="0" fill="url(#oakfloor)" stroke="none" stroke-width="0"/>
+<rect x="-23" y="-24" width="769" height="24" rx="0" fill="#504c48" stroke="none" stroke-width="0"/>
+<rect x="826" y="-24" width="130" height="24" rx="0" fill="#504c48" stroke="none" stroke-width="0"/>
+<rect x="1036" y="-24" width="81" height="24" rx="0" fill="#504c48" stroke="none" stroke-width="0"/>
+<rect x="1094" y="0" width="23" height="673" rx="0" fill="#504c48" stroke="none" stroke-width="0"/>
+<rect x="-23" y="649" width="1117" height="24" rx="0" fill="#504c48" stroke="none" stroke-width="0"/>
+<rect x="-23" y="0" width="23" height="78" rx="0" fill="#504c48" stroke="none" stroke-width="0"/>
+<rect x="-23" y="568" width="23" height="81" rx="0" fill="#504c48" stroke="none" stroke-width="0"/>
+<rect x="-23" y="78" width="23" height="490" rx="0" fill="#e0e6e3" stroke="#81918c" stroke-width="1"/>
+<path d="M-16 78 V568 M-8 78 V568" stroke="#81918c" stroke-width="1" fill="none"/>
+<rect x="746" y="-24" width="80" height="24" rx="0" fill="#e0e6e3" stroke="#81918c" stroke-width="1"/>
+<path d="M746 -17 H826 M746 -8 H826" stroke="#81918c" stroke-width="1" fill="none"/>
+<rect x="956" y="-24" width="80" height="24" rx="0" fill="#e0e6e3" stroke="#81918c" stroke-width="1"/>
+<path d="M956 -17 H1036 M956 -8 H1036" stroke="#81918c" stroke-width="1" fill="none"/>
+<path d="M0 78 H100 A100 100 0 0 1 0 178 M0 568 H100 A100 100 0 0 0 0 468" stroke="#82928d" stroke-width="1.25" fill="none"/>
+<path d="M746 0 V80 A80 80 0 0 0 826 0 M956 0 V80 A80 80 0 0 0 1036 0" stroke="#82928d" stroke-width="1.25" fill="none"/>
+<rect x="894" y="0" width="14" height="314" rx="0" fill="#77716a" stroke="none" stroke-width="0"/>
+<rect x="908" y="284" width="2" height="12" rx="0" fill="#77716a" stroke="none" stroke-width="0"/>
+<rect x="1000" y="284" width="94" height="12" rx="0" fill="#77716a" stroke="none" stroke-width="0"/>
+<path d="M908 284 V200 A84 84 0 0 1 992 284" stroke="#99958c" stroke-width="1.1" fill="none"/>
+<rect x="434" y="399" width="13" height="250" rx="0" fill="#77716a" stroke="none" stroke-width="0"/>
+<rect x="434" y="399" width="238" height="14" rx="0" fill="#77716a" stroke="none" stroke-width="0"/>
+<rect x="647" y="413" width="16" height="61" fill="#77716a" stroke="none" stroke-width="0" rx="0"/><rect x="647" y="554" width="16" height="95" fill="#77716a" stroke="none" stroke-width="0" rx="0"/><rect x="650" y="557" width="10" height="85" fill="#d7c7b1" stroke="#b49a7b" stroke-width="1" rx="0" stroke-dasharray="4 3"/><path d="M655 474 V554" fill="none" stroke="#a98d70" stroke-width="2" stroke-dasharray="5 4"/><path d="M670 496 V542 M666 535 L670 542 L674 535" fill="none" stroke="#8b7158" stroke-width="1.5"/><rect x="758" y="399" width="150" height="14" rx="0" fill="#77716a" stroke="none" stroke-width="0"/>
+<rect x="894" y="392" width="14" height="28" rx="0" fill="#77716a" stroke="none" stroke-width="0"/>
+<rect x="784" y="420" width="310" height="11" rx="0" fill="#77716a" stroke="none" stroke-width="0"/>
+<rect x="779" y="431" width="5" height="10" fill="#77716a"/><rect x="779" y="522" width="5" height="18" fill="#77716a"/><rect x="784" y="540" width="210" height="8" rx="0" fill="#79736b" stroke="none" stroke-width="0"/>
+<path d="M793 431 V540" stroke="#a8a39a" fill="none" stroke-width="1" stroke-dasharray="5 4"/><path d="M793 548 V649" stroke="#9b968d" fill="none" stroke-width="1.2"/><path d="M821 431 V540" stroke="#a8a39a" fill="none" stroke-width="1" stroke-dasharray="5 4"/><path d="M821 548 V649" stroke="#9b968d" fill="none" stroke-width="1.2"/><path d="M849 431 V540" stroke="#a8a39a" fill="none" stroke-width="1" stroke-dasharray="5 4"/><path d="M849 548 V649" stroke="#9b968d" fill="none" stroke-width="1.2"/><path d="M877 431 V540" stroke="#a8a39a" fill="none" stroke-width="1" stroke-dasharray="5 4"/><path d="M877 548 V649" stroke="#9b968d" fill="none" stroke-width="1.2"/><path d="M905 431 V540" stroke="#a8a39a" fill="none" stroke-width="1" stroke-dasharray="5 4"/><path d="M905 548 V649" stroke="#9b968d" fill="none" stroke-width="1.2"/><path d="M933 431 V540" stroke="#a8a39a" fill="none" stroke-width="1" stroke-dasharray="5 4"/><path d="M933 548 V649" stroke="#9b968d" fill="none" stroke-width="1.2"/><path d="M961 431 V540" stroke="#a8a39a" fill="none" stroke-width="1" stroke-dasharray="5 4"/><path d="M961 548 V649" stroke="#9b968d" fill="none" stroke-width="1.2"/><path d="M989 431 V540" stroke="#a8a39a" fill="none" stroke-width="1" stroke-dasharray="5 4"/><path d="M989 548 V649" stroke="#9b968d" fill="none" stroke-width="1.2"/><path d="M994 548 L1094 649 M994 540 L1094 431 M994 544 H1094" stroke="#8c877e" stroke-width="1.2" fill="none"/>
+<path d="M784 441 H865 A81 81 0 0 1 784 522" stroke="#99958c" stroke-width="1.1" fill="none"/>
+<rect x="916" y="26" width="44" height="74" rx="2" fill="#fff" stroke="#9ba4a3" stroke-width="1.2"/>
+<rect x="923" y="33" width="30" height="44" rx="3" fill="#eaf1f1" stroke="#9ba4a3" stroke-width="1"/>
+<rect x="1084" y="34" width="10" height="28" rx="2" fill="#fff" stroke="#a0a8a6" stroke-width="1"/>
+<ellipse cx="1068" cy="48" rx="23" ry="15" fill="#fff" stroke="#9ba4a3" stroke-width="1"/>
+<rect x="1084" y="91" width="10" height="28" rx="2" fill="#fff" stroke="#a0a8a6" stroke-width="1"/>
+<ellipse cx="1068" cy="105" rx="23" ry="15" fill="#fff" stroke="#9ba4a3" stroke-width="1"/>
+<rect x="1014" y="188" width="80" height="96" rx="0" fill="#c6ccc8" stroke="#8da4a8" stroke-width="1.3"/>
+<circle cx="1054" cy="208" r="3" fill="#8da4a8" stroke="#746b60" stroke-width="1"/>
+<g id="scarpiera" class="movable" data-label="Scarpiera 110 x 30 cm"><title>Scarpiera 110 x 30 cm</title><rect x="1064" y="301" width="30" height="110" rx="2" fill="#9a7857" stroke="#72553c" stroke-width="1.5"/><path d="M1064 328.5 H1094" stroke="#d4c0a5" stroke-width="1" fill="none"/><path d="M1064 356 H1094" stroke="#d4c0a5" stroke-width="1" fill="none"/><path d="M1064 383.5 H1094" stroke="#d4c0a5" stroke-width="1" fill="none"/><text x="1079" y="356" fill="#fff" font-size="10" font-weight="700" text-anchor="middle" transform="rotate(-90 1079 356)">SCARPIERA</text></g><g id="lavatrice_asciugatrice" class="movable" data-label="Lavatrice + asciugatrice in colonna 65 x 70 cm"><title>Lavatrice + asciugatrice in colonna 65 x 70 cm</title><rect x="449" y="414" width="65" height="70" fill="#eae8e2" stroke="#8c8d86" stroke-width="1" rx="2"/><rect x="453" y="418" width="57" height="60" fill="#fbfcfb" stroke="#9da39a" stroke-width="1" rx="2"/><circle cx="481.5" cy="445" r="20" fill="#dce2df" stroke="#9da39a" stroke-width="1.2"/><rect x="456" y="467" width="51" height="8" fill="#cccac4" stroke="#9da39a" stroke-width="0.6" rx="1"/><text x="481.5" y="491" font-size="9" fill="#302b26" font-weight="700" text-anchor="middle">LAV. + ASC.</text><text x="481.5" y="502" font-size="8.5" fill="#302b26" font-weight="400" text-anchor="middle">65 × 70</text></g><g id="lavatoio_cesta" class="movable" data-label="Lavatoio 60 x 50 cm, cesta ventilata sottostante"><title>Lavatoio 60 x 50 cm, cesta ventilata sottostante</title><rect x="514" y="414" width="60" height="50" fill="#c7b8a4" stroke="#8f887d" stroke-width="1" rx="1"/><rect x="519" y="421" width="50" height="37" fill="#fafbf9" stroke="#9da39a" stroke-width="1" rx="3"/><rect x="524" y="425" width="40" height="28" fill="#e9eeeb" stroke="#9da39a" stroke-width="0.8" rx="3"/><circle cx="544" cy="439" r="2.1" fill="#87958f"/><text x="544" y="475" font-size="9" fill="#302b26" font-weight="700" text-anchor="middle">LAVATOIO</text><text x="544" y="486" font-size="9" fill="#302b26" font-weight="400" text-anchor="middle">cesta sotto</text><text x="544" y="497" font-size="8.5" fill="#302b26" font-weight="400" text-anchor="middle">60 × 50</text></g><g id="armadio_lavanderia" class="movable" data-label="Armadio 70 x 50 cm: 30 cm attrezzi e 40 cm stendino pieghevole"><title>Armadio 70 x 50 cm: 30 cm attrezzi e 40 cm stendino pieghevole</title><rect x="574" y="414" width="30" height="50" fill="#b59a79" stroke="#8f785f" stroke-width="1" rx="1"/><rect x="604" y="414" width="40" height="50" fill="#c6af92" stroke="#8f785f" stroke-width="1" rx="1"/><path d="M580 459 V420 M585 459 V423 M609 420 V456 M615 420 V456 M621 420 V456 M627 420 V456 M633 420 V456 M639 420 V456" fill="none" stroke="#ebe0d2" stroke-width="1"/><text x="589" y="441" font-size="9" fill="#43372b" font-weight="700" text-anchor="middle">30</text><text x="624" y="441" font-size="9" fill="#43372b" font-weight="700" text-anchor="middle">40</text><text x="609" y="475" font-size="9" fill="#302b26" font-weight="700" text-anchor="middle">ARMADIO</text><text x="609" y="486" font-size="8.5" fill="#302b26" font-weight="400" text-anchor="middle">70 × 50</text><text x="609" y="497" font-size="8" fill="#302b26" font-weight="400" text-anchor="middle">stendino / attrezzi</text></g><rect x="474" y="590" width="70" height="59" rx="0" fill="#f4f6f1" stroke="#9da39a" stroke-width="1.2"/>
+<text x="509" y="623" font-size="11" fill="#302b26" font-weight="400" text-anchor="middle">VMC</text>
+<circle cx="600" cy="609" r="39" fill="#f4f6f1" stroke="#9da39a" stroke-width="1.2"/>
+<text x="600" y="613" font-size="11" fill="#302b26" font-weight="400" text-anchor="middle">Bollitore</text>
+<text x="997" y="150" font-size="15" fill="#302b26" font-weight="700" text-anchor="middle">BAGNO</text>
+<text x="997" y="168" font-size="12" fill="#302b26" font-weight="400" text-anchor="middle">5,25 m²</text>
+<text x="990" y="343" font-size="12" fill="#302b26" font-weight="400" text-anchor="middle">Dis. 2,22 m²</text>
+<text x="550" y="535" font-size="12" fill="#302b26" font-weight="700" text-anchor="middle">LAVANDERIA</text>
+<text x="720" y="573" font-size="13" fill="#302b26" font-weight="700" text-anchor="middle">Dis.</text>
+<text x="720" y="589" font-size="12" fill="#302b26" font-weight="400" text-anchor="middle">2,82 m²</text>
+<text x="925" y="480" font-size="12" fill="#302b26" font-weight="700" text-anchor="middle">RIP. SOTTOSCALA</text>
+<text x="925" y="497" font-size="12" fill="#302b26" font-weight="400" text-anchor="middle">2,94 m²</text>
+<text x="944" y="580" font-size="13" fill="#302b26" font-weight="700" text-anchor="middle">SALITA</text>
+<path d="M815 612 H1015 M1003 605 L1015 612 L1003 619" stroke="#5f5548" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><g id="libreria" class="movable" data-label="Libreria a L 330 x 100 cm, profondita 30 cm"><title>Libreria a L 330 x 100 cm, profondita 30 cm</title>
+<rect x="50" y="0" width="330" height="30" rx="0" fill="#fdfcf9" stroke="#b8b4ad" stroke-width="1.5"/>
+<path d="M51 2 V28" stroke="#b8b4ad" stroke-width="1.4" fill="none"/>
+<rect x="57" y="5" width="6" height="19" rx="0" fill="#e1d5c3" stroke="none" stroke-width="0"/>
+<rect x="65" y="7" width="6" height="17" rx="0" fill="#77756d" stroke="none" stroke-width="0"/>
+<rect x="73" y="5" width="6" height="19" rx="0" fill="#c2af96" stroke="none" stroke-width="0"/>
+<rect x="81" y="7" width="6" height="17" rx="0" fill="#b29d90" stroke="none" stroke-width="0"/>
+<path d="M101 2 V28" stroke="#b8b4ad" stroke-width="1.4" fill="none"/>
+<rect x="107" y="5" width="6" height="19" rx="0" fill="#e1d5c3" stroke="none" stroke-width="0"/>
+<rect x="115" y="7" width="6" height="17" rx="0" fill="#77756d" stroke="none" stroke-width="0"/>
+<rect x="123" y="5" width="6" height="19" rx="0" fill="#c2af96" stroke="none" stroke-width="0"/>
+<rect x="131" y="7" width="6" height="17" rx="0" fill="#b29d90" stroke="none" stroke-width="0"/>
+<path d="M151 2 V28" stroke="#b8b4ad" stroke-width="1.4" fill="none"/>
+<rect x="157" y="5" width="6" height="19" rx="0" fill="#e1d5c3" stroke="none" stroke-width="0"/>
+<rect x="165" y="7" width="6" height="17" rx="0" fill="#77756d" stroke="none" stroke-width="0"/>
+<rect x="173" y="5" width="6" height="19" rx="0" fill="#c2af96" stroke="none" stroke-width="0"/>
+<rect x="181" y="7" width="6" height="17" rx="0" fill="#b29d90" stroke="none" stroke-width="0"/>
+<path d="M201 2 V28" stroke="#b8b4ad" stroke-width="1.4" fill="none"/>
+<rect x="207" y="5" width="6" height="19" rx="0" fill="#e1d5c3" stroke="none" stroke-width="0"/>
+<rect x="215" y="7" width="6" height="17" rx="0" fill="#77756d" stroke="none" stroke-width="0"/>
+<rect x="223" y="5" width="6" height="19" rx="0" fill="#c2af96" stroke="none" stroke-width="0"/>
+<rect x="231" y="7" width="6" height="17" rx="0" fill="#b29d90" stroke="none" stroke-width="0"/>
+<path d="M251 2 V28" stroke="#b8b4ad" stroke-width="1.4" fill="none"/>
+<rect x="257" y="5" width="6" height="19" rx="0" fill="#e1d5c3" stroke="none" stroke-width="0"/>
+<rect x="265" y="7" width="6" height="17" rx="0" fill="#77756d" stroke="none" stroke-width="0"/>
+<rect x="273" y="5" width="6" height="19" rx="0" fill="#c2af96" stroke="none" stroke-width="0"/>
+<rect x="281" y="7" width="6" height="17" rx="0" fill="#b29d90" stroke="none" stroke-width="0"/>
+<path d="M301 2 V28" stroke="#b8b4ad" stroke-width="1.4" fill="none"/>
+<rect x="307" y="5" width="6" height="19" rx="0" fill="#e1d5c3" stroke="none" stroke-width="0"/>
+<rect x="315" y="7" width="6" height="17" rx="0" fill="#77756d" stroke="none" stroke-width="0"/>
+<rect x="323" y="5" width="6" height="19" rx="0" fill="#c2af96" stroke="none" stroke-width="0"/>
+<rect x="331" y="7" width="6" height="17" rx="0" fill="#b29d90" stroke="none" stroke-width="0"/>
+<rect x="350" y="30" width="30" height="70" rx="0" fill="#fdfcf9" stroke="#b8b4ad" stroke-width="1.5"/>
+<path d="M352 36 H378" stroke="#b8b4ad" stroke-width="1.4" fill="none"/>
+<rect x="355" y="40" width="20" height="5" rx="0" fill="#e1d5c3" stroke="none" stroke-width="0"/>
+<rect x="355" y="47" width="17" height="5" rx="0" fill="#77756d" stroke="none" stroke-width="0"/>
+<rect x="355" y="54" width="20" height="5" rx="0" fill="#c2af96" stroke="none" stroke-width="0"/>
+<path d="M352 66 H378" stroke="#b8b4ad" stroke-width="1.4" fill="none"/>
+<rect x="355" y="70" width="20" height="5" rx="0" fill="#e1d5c3" stroke="none" stroke-width="0"/>
+<rect x="355" y="77" width="17" height="5" rx="0" fill="#77756d" stroke="none" stroke-width="0"/>
+<rect x="355" y="84" width="20" height="5" rx="0" fill="#c2af96" stroke="none" stroke-width="0"/>
+<text x="195" y="46" font-size="13" fill="#302b26" font-weight="700" text-anchor="middle">LIBRERIA A L 330 × 100</text>
+</g>
+<g id="tavolo" class="movable" data-label="Tavolo 180 x 90 cm con sei sedie"><title>Tavolo 180 x 90 cm con sei sedie</title>
+<rect x="125" y="125" width="180" height="90" rx="4" fill="#9b795a" stroke="#75583e" stroke-width="1.6"/>
+<rect x="134" y="80" width="42" height="45" rx="6" fill="#a9a092" stroke="#797169" stroke-width="1"/>
+<rect x="134" y="215" width="42" height="45" rx="6" fill="#a9a092" stroke="#797169" stroke-width="1"/>
+<rect x="194" y="80" width="42" height="45" rx="6" fill="#a9a092" stroke="#797169" stroke-width="1"/>
+<rect x="194" y="215" width="42" height="45" rx="6" fill="#a9a092" stroke="#797169" stroke-width="1"/>
+<rect x="254" y="80" width="42" height="45" rx="6" fill="#a9a092" stroke="#797169" stroke-width="1"/>
+<rect x="254" y="215" width="42" height="45" rx="6" fill="#a9a092" stroke="#797169" stroke-width="1"/>
+<text x="215" y="166" font-size="15" fill="#302b26" font-weight="700" text-anchor="middle">PRANZO</text>
+<text x="215" y="185" font-size="13" fill="#302b26" font-weight="400" text-anchor="middle">180 × 90</text>
+</g>
+<g id="divano1" class="movable" data-label="Divano 3 posti 230 x 90 cm"><title>Divano 3 posti 230 x 90 cm</title>
+<rect x="105" y="335" width="230" height="90" rx="8" fill="#a19a91" stroke="#6b655f" stroke-width="1.6"/>
+<rect x="113" y="341" width="214" height="16" rx="4" fill="#827a70" stroke="#6b655f" stroke-width="1"/>
+<rect x="113" y="360" width="70" height="56" rx="5" fill="#bfb7ac" stroke="#8c837a" stroke-width="1"/>
+<rect x="184" y="360" width="70" height="56" rx="5" fill="#bfb7ac" stroke="#8c837a" stroke-width="1"/>
+<rect x="255" y="360" width="70" height="56" rx="5" fill="#bfb7ac" stroke="#8c837a" stroke-width="1"/>
+<text x="220" y="393" font-size="15" fill="#302b26" font-weight="700" text-anchor="middle">230 × 90</text>
+</g>
+<g id="divano2" class="movable" data-label="Divano 2 posti 180 x 90 cm"><title>Divano 2 posti 180 x 90 cm</title>
+<rect x="339" y="430" width="90" height="180" rx="8" fill="#a19a91" stroke="#6b655f" stroke-width="1.6"/>
+<rect x="410" y="438" width="12" height="164" rx="4" fill="#827a70" stroke="#6b655f" stroke-width="1"/>
+<rect x="347" y="438" width="60" height="80" rx="5" fill="#bfb7ac" stroke="#8c837a" stroke-width="1"/>
+<rect x="347" y="520" width="60" height="80" rx="5" fill="#bfb7ac" stroke="#8c837a" stroke-width="1"/>
+<text x="376" y="520" font-size="14" fill="#302b26" font-weight="700" text-anchor="middle" transform="rotate(-90 376 520)">180 × 90</text>
+</g>
+<g id="tavolino" class="movable" data-label="Tavolino 110 x 45 cm"><title>Tavolino 110 x 45 cm</title>
+<rect x="164" y="484" width="110" height="45" rx="22" fill="#9b795a" stroke="#75583e" stroke-width="1.2"/>
+</g>
+<g id="tv" class="movable" data-label="Mobile TV 200 x 30 cm"><title>Mobile TV 200 x 30 cm</title>
+<rect x="120" y="619" width="200" height="30" rx="0" fill="#9b795a" stroke="#75583e" stroke-width="1.3"/>
+<rect x="139" y="637" width="162" height="7" rx="2" fill="#2c2b2a" stroke="none" stroke-width="0"/>
+<text x="220" y="613" font-size="13" fill="#302b26" font-weight="700" text-anchor="middle">TV • parete cieca</text>
+</g>
+<g id="dispensa1" class="movable" data-label="Dispensa 1 60 x 60 cm"><title>Dispensa 1 60 x 60 cm</title>
+<rect x="380" y="0" width="60" height="60" rx="0" fill="#fdfcf9" stroke="#b8b4ad" stroke-width="1.5"/>
+<path d="M429 42 V53" stroke="#a6a29a" stroke-width="2" fill="none"/>
+<text x="410" y="29" font-size="12" fill="#3e3b37" font-weight="700" text-anchor="middle">DISP.</text>
+<text x="410" y="44" font-size="12" fill="#3e3b37" font-weight="400" text-anchor="middle">60</text>
+</g>
+<g id="dispensa2" class="movable" data-label="Dispensa 2 60 x 60 cm"><title>Dispensa 2 60 x 60 cm</title>
+<rect x="440" y="0" width="60" height="60" rx="0" fill="#fdfcf9" stroke="#b8b4ad" stroke-width="1.5"/>
+<path d="M489 42 V53" stroke="#a6a29a" stroke-width="2" fill="none"/>
+<text x="470" y="29" font-size="12" fill="#3e3b37" font-weight="700" text-anchor="middle">DISP.</text>
+<text x="470" y="44" font-size="12" fill="#3e3b37" font-weight="400" text-anchor="middle">60</text>
+</g>
+<g id="dispensa3" class="movable" data-label="Dispensa 3 60 x 60 cm"><title>Dispensa 3 60 x 60 cm</title>
+<rect x="500" y="0" width="60" height="60" rx="0" fill="#fdfcf9" stroke="#b8b4ad" stroke-width="1.5"/>
+<path d="M549 42 V53" stroke="#a6a29a" stroke-width="2" fill="none"/>
+<text x="530" y="29" font-size="12" fill="#3e3b37" font-weight="700" text-anchor="middle">DISP.</text>
+<text x="530" y="44" font-size="12" fill="#3e3b37" font-weight="400" text-anchor="middle">60</text>
+</g>
+<g id="frigo" class="movable" data-label="Frigorifero nero 91,2 x 71,6 cm; vano 102 x 77 cm"><title>Frigorifero nero 91,2 x 71,6 cm; vano 102 x 77 cm</title>
+<g transform="translate(60 0)"><rect x="560" y="0" width="102" height="77" rx="0" fill="#e8e4dc" stroke="#9f998d" stroke-width="1"/>
+<rect x="565.4" y="5.4" width="91.2" height="71.6" rx="2" fill="#2c2b2a" stroke="#101212" stroke-width="1.5"/>
+<path d="M611 7 V76" stroke="#727474" stroke-width="1.4" fill="none"/>
+<path d="M606 60 V72 M616 60 V72" stroke="#b6b9b8" stroke-width="1.5" fill="none"/>
+<text x="611" y="34" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">FRIGO</text>
+<text x="611" y="50" font-size="11" fill="#fff" font-weight="400" text-anchor="middle">91,2</text>
+</g></g>
+<g id="forni" class="movable" data-label="Colonna nera forno + microonde 60 x 60 cm"><title>Colonna nera forno + microonde 60 x 60 cm</title>
+<g transform="translate(-102 0)"><rect x="662" y="0" width="60" height="60" rx="0" fill="#2c2b2a" stroke="#101212" stroke-width="1.5"/>
+<rect x="669" y="7" width="46" height="16" rx="2" fill="#494c4d" stroke="#8a8d8d" stroke-width="0.8"/>
+<rect x="669" y="28" width="46" height="23" rx="2" fill="#494c4d" stroke="#8a8d8d" stroke-width="0.8"/>
+<text x="692" y="18" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">MICRO</text>
+<text x="692" y="44" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">FORNO</text>
+</g></g>
+<g id="basi" class="movable" data-label="Basi 304 x 60 cm: lavello 90, lavastoviglie 60, cassettoni 90, zona caffe 60, finiture 4"><title>Basi 304 x 60 cm: lavello 90, lavastoviglie 60, cassettoni 90, zona caffe 60, finiture 4</title><rect x="834" y="8" width="60" height="304" fill="#9b795a" stroke="#75583e" rx="0" stroke-width="1.5"/><path d="M834 10 H894" stroke="#75583e" stroke-width="1.2" fill="none"/><path d="M834 100 H894" stroke="#75583e" stroke-width="1.2" fill="none"/><path d="M834 160 H894" stroke="#75583e" stroke-width="1.2" fill="none"/><path d="M834 250 H894" stroke="#75583e" stroke-width="1.2" fill="none"/><path d="M834 310 H894" stroke="#75583e" stroke-width="1.2" fill="none"/><rect x="839" y="12" width="50" height="86" fill="#d8dfdf" stroke="#899b9b" rx="4" stroke-width="1.2"/><rect x="842.75" y="14.5" width="42.5" height="43.2" fill="#eef4f3" stroke="#899b9b" rx="4" stroke-width="1"/><rect x="845.8" y="61.5" width="36.4" height="34.1" fill="#eef4f3" stroke="#899b9b" rx="4" stroke-width="1"/><circle cx="864" cy="36" r="3.0" fill="#a8b1b1" stroke="#899b9b" stroke-width=".7"/><circle cx="864" cy="78" r="3.0" fill="#a8b1b1" stroke="#899b9b" stroke-width=".7"/><text x="864" y="127" font-size="12" font-weight="700" fill="#302b26" text-anchor="middle">LV</text><text x="864" y="143" font-size="10" font-weight="400" fill="#302b26" text-anchor="middle">60</text><text x="864" y="202" font-size="10" font-weight="700" fill="#302b26" text-anchor="middle">CASSETTI</text><text x="864" y="217" font-size="10" font-weight="400" fill="#302b26" text-anchor="middle">90 cm</text><rect x="852" y="257" width="35" height="25" rx="3" fill="#303234" stroke="#171b1b" stroke-width="1.1"/><rect x="852" y="261" width="10" height="17" rx="2" fill="#7f8380"/><circle cx="858" cy="269.5" r="4.5" fill="#e8e1d5" stroke="#aaa69b" stroke-width="0.6"/><text x="864" y="294" font-size="10" font-weight="700" fill="#302b26" text-anchor="middle">CAFFÈ</text><text x="864" y="305" font-size="10" fill="#302b26" text-anchor="middle">60 cm</text></g><g id="isola" class="movable" data-label="Isola 190 x 95 cm con induzione 83 x 52 cm"><title>Isola 190 x 95 cm con induzione 83 x 52 cm</title>
+<rect x="530" y="172" width="190" height="95" rx="4" fill="#a78969" stroke="#75583e" stroke-width="1.6"/>
+<rect x="625" y="181" width="83" height="52" rx="3" fill="#2c2b2a" stroke="#111" stroke-width="1.2"/><circle cx="645" cy="194" r="9" fill="none" stroke="#c2c7c6" stroke-width="1.15"/><circle cx="645" cy="220" r="9" fill="none" stroke="#c2c7c6" stroke-width="1.15"/><circle cx="688" cy="194" r="9" fill="none" stroke="#c2c7c6" stroke-width="1.15"/><circle cx="688" cy="220" r="9" fill="none" stroke="#c2c7c6" stroke-width="1.15"/><rect x="662" y="188" width="9" height="37" rx="1" fill="#181919" stroke="#a8adaa" stroke-width="0.8"/><path d="M664 191 H669" stroke="#858b89" stroke-width="0.7"/><path d="M664 195 H669" stroke="#858b89" stroke-width="0.7"/><path d="M664 199 H669" stroke="#858b89" stroke-width="0.7"/><path d="M664 203 H669" stroke="#858b89" stroke-width="0.7"/><path d="M664 207 H669" stroke="#858b89" stroke-width="0.7"/><path d="M664 211 H669" stroke="#858b89" stroke-width="0.7"/><path d="M664 215 H669" stroke="#858b89" stroke-width="0.7"/><path d="M664 219 H669" stroke="#858b89" stroke-width="0.7"/><path d="M664 223 H669" stroke="#858b89" stroke-width="0.7"/><text x="577" y="201" font-size="16" fill="#302b26" font-weight="700" text-anchor="middle">ISOLA</text><text x="577" y="219" font-size="13" fill="#302b26" font-weight="400" text-anchor="middle">190 × 95</text><path d="M530 237 H720" stroke="#75583e" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.65"/></g>
+<g id="sgabello1" class="movable" data-label="Sgabello 1"><title>Sgabello 1</title>
+<path d="M540 267 V251 Q540 242 549 242 H571 Q580 242 580 251 V267 Z" fill="#a9a092" fill-opacity="0.36"/><path d="M540 267 V251 Q540 242 549 242 H571 Q580 242 580 251 V267" fill="none" stroke="#797169" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M540 267 V273 Q540 282 549 282 H571 Q580 282 580 273 V267" fill="#a9a092" stroke="#797169" stroke-width="1.2"/>
+</g>
+<g id="sgabello2" class="movable" data-label="Sgabello 2"><title>Sgabello 2</title>
+<path d="M605 267 V251 Q605 242 614 242 H636 Q645 242 645 251 V267 Z" fill="#a9a092" fill-opacity="0.36"/><path d="M605 267 V251 Q605 242 614 242 H636 Q645 242 645 251 V267" fill="none" stroke="#797169" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M605 267 V273 Q605 282 614 282 H636 Q645 282 645 273 V267" fill="#a9a092" stroke="#797169" stroke-width="1.2"/>
+</g>
+<g id="sgabello3" class="movable" data-label="Sgabello 3"><title>Sgabello 3</title>
+<path d="M670 267 V251 Q670 242 679 242 H701 Q710 242 710 251 V267 Z" fill="#a9a092" fill-opacity="0.36"/><path d="M670 267 V251 Q670 242 679 242 H701 Q710 242 710 251 V267" fill="none" stroke="#797169" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M670 267 V273 Q670 282 679 282 H701 Q710 282 710 273 V267" fill="#a9a092" stroke="#797169" stroke-width="1.2"/>
+</g>
+<g id="fixed-quotes" pointer-events="none">
+<path d="M0 -47 H894 M0 -52 V-42 M894 -52 V-42" stroke="#6e716e" stroke-width="1" fill="none"/>
+<text x="447.0" y="-54" font-size="13" fill="#545a57" font-weight="500" text-anchor="middle">894 cm</text>
+<path d="M-53 0 V649 M-58 0 H-48 M-58 649 H-48" stroke="#6e716e" stroke-width="1" fill="none"/>
+<text x="-62" y="324.5" font-size="13" fill="#545a57" font-weight="500" text-anchor="middle" transform="rotate(-90 -62 324.5)">649 cm</text>
+<path d="M0 698 H434 M0 693 V703 M434 693 V703" stroke="#6e716e" stroke-width="1" fill="none"/>
+<text x="217.0" y="713" font-size="13" fill="#545a57" font-weight="500" text-anchor="middle">434 cm — parete cieca</text>
+<path d="M434 383 H894 M434 378 V388 M894 378 V388" stroke="#6e716e" stroke-width="1" fill="none"/>
+<text x="664.0" y="376" font-size="13" fill="#545a57" font-weight="500" text-anchor="middle">460 cm — quota originale</text>
+<path d="M804 0 V399 M799 0 H809 M799 399 H809" stroke="#6e716e" stroke-width="1" fill="none"/>
+<text x="813" y="199.5" font-size="13" fill="#545a57" font-weight="500" text-anchor="middle" transform="rotate(-90 813 199.5)">399 cm</text>
+<path d="M746 -36 H826 M746 -41 V-31 M826 -41 V-31" stroke="#6e716e" stroke-width="1" fill="none"/>
+<text x="786.0" y="-43" font-size="13" fill="#545a57" font-weight="500" text-anchor="middle">80</text>
+<path d="M956 -36 H1036 M956 -41 V-31 M1036 -41 V-31" stroke="#6e716e" stroke-width="1" fill="none"/>
+<text x="996.0" y="-43" font-size="13" fill="#545a57" font-weight="500" text-anchor="middle">80</text>
+<text x="-34" y="323" font-size="13" fill="#63766e" font-weight="700" text-anchor="middle" transform="rotate(-90 -34 323)">VETRATA 490 × 220</text>
+</g>
+<g id="quotes" pointer-events="none">
+<path d="M675 77 V172 M670 77 H680 M670 172 H680" stroke="#746b61" stroke-width="1.1" fill="none" stroke-dasharray="4 3"/>
+<text x="687" y="129" font-size="13" fill="#5f5548" font-weight="700" text-anchor="start">95</text>
+<path d="M720 222 H834 M720 217 V227 M834 217 V227" stroke="#746b61" stroke-width="1.1" fill="none" stroke-dasharray="4 3"/>
+<text x="777" y="215" font-size="13" fill="#5f5548" font-weight="700" text-anchor="middle">114</text>
+<path d="M0 442 H105 M0 437 V447 M105 437 V447" stroke="#746b61" stroke-width="1.1" fill="none" stroke-dasharray="4 3"/>
+<text x="52.5" y="435" font-size="13" fill="#5f5548" font-weight="700" text-anchor="middle">105</text>
+<path d="M215 260 V335 M210 260 H220 M210 335 H220" stroke="#746b61" stroke-width="1.1" fill="none" stroke-dasharray="4 3"/>
+<text x="225" y="302" font-size="13" fill="#5f5548" font-weight="700" text-anchor="start">75</text>
+<path d="M625 282 V399 M620 282 H630 M620 399 H630" stroke="#746b61" stroke-width="1.1" fill="none" stroke-dasharray="4 3"/>
+<text x="637" y="340" font-size="13" fill="#5f5548" font-weight="700" text-anchor="start">117</text>
+<path d="M575 60 V172 M570 60 H580 M570 172 H580" stroke="#746b61" stroke-width="1.1" fill="none" stroke-dasharray="4 3"/><text x="586" y="117" font-size="13" font-weight="700" fill="#5f5548" text-anchor="start">112</text></g>
+<text x="1140" y="10" font-size="14" fill="#292e28" font-weight="700" text-anchor="start">DATI DI PROGETTO</text>
+<text x="1140" y="40" font-size="13" fill="#61655d" font-weight="400" text-anchor="start">Zona giorno</text>
+<text x="1140" y="58" font-size="15" fill="#292e28" font-weight="700" text-anchor="start">46,52 m²</text>
+<text x="1140" y="89" font-size="13" fill="#61655d" font-weight="400" text-anchor="start">Libreria a L</text>
+<text x="1140" y="107" font-size="15" fill="#292e28" font-weight="700" text-anchor="start">330 × 100 cm</text>
+<text x="1140" y="138" font-size="13" fill="#61655d" font-weight="400" text-anchor="start">Dispense</text>
+<text x="1140" y="156" font-size="15" fill="#292e28" font-weight="700" text-anchor="start">3 × 60 × 60 cm</text>
+<text x="1140" y="187" font-size="13" fill="#61655d" font-weight="400" text-anchor="start">Frigo: vano</text>
+<text x="1140" y="205" font-size="15" fill="#292e28" font-weight="700" text-anchor="start">102 × 77 cm</text>
+<text x="1140" y="236" font-size="13" fill="#61655d" font-weight="400" text-anchor="start">Forni: colonna</text>
+<text x="1140" y="254" font-size="15" fill="#292e28" font-weight="700" text-anchor="start">60 × 60 cm</text>
+<text x="1140" y="285" font-size="13" fill="#61655d" font-weight="400" text-anchor="start">Isola</text>
+<text x="1140" y="303" font-size="15" fill="#292e28" font-weight="700" text-anchor="start">190 × 95 cm</text>
+<text x="1140" y="334" font-size="13" fill="#61655d" font-weight="400" text-anchor="start">Divani</text>
+<text x="1140" y="352" font-size="15" fill="#292e28" font-weight="700" text-anchor="start">230 + 180 cm</text>
+<text x="1140" y="415" font-size="14" fill="#292e28" font-weight="700" text-anchor="start">Legenda</text>
+<rect x="1140" y="433" width="16" height="16" rx="2" fill="#9a7857" stroke="#8f8e85" stroke-width="0.7"/>
+<text x="1164" y="445" font-size="12" fill="#55584f" font-weight="400" text-anchor="start">Dispense / libreria</text>
+<rect x="1140" y="461" width="16" height="16" rx="2" fill="#2c2b2a" stroke="#8f8e85" stroke-width="0.7"/>
+<text x="1164" y="473" font-size="12" fill="#55584f" font-weight="400" text-anchor="start">Elettrodomestici</text>
+<rect x="1140" y="489" width="16" height="16" rx="2" fill="#a19a91" stroke="#8f8e85" stroke-width="0.7"/>
+<text x="1164" y="501" font-size="12" fill="#55584f" font-weight="400" text-anchor="start">Divani</text>
+<rect x="1140" y="517" width="16" height="16" rx="2" fill="#e0e6e3" stroke="#8f8e85" stroke-width="0.7"/>
+<text x="1164" y="529" font-size="12" fill="#55584f" font-weight="400" text-anchor="start">Aperture esistenti</text>
+<text x="1140" y="575" font-size="12" fill="#292e28" font-weight="700" text-anchor="start">SCALA GRAFICA</text>
+<rect x="1140" y="590" width="50" height="8" rx="0" fill="#504c48" stroke="none" stroke-width="0"/>
+<rect x="1190" y="590" width="50" height="8" rx="0" fill="#fff" stroke="#504c48" stroke-width="1"/>
+<text x="1140" y="614" font-size="11" fill="#555" font-weight="400" text-anchor="start">0</text>
+<text x="1240" y="614" font-size="11" fill="#555" font-weight="400" text-anchor="end">1 m</text>
+<path d="M-50 745 H1310" stroke="#d3cfc5" stroke-width="1" fill="none"/>
+<text x="-50" y="770" font-size="13" fill="#575a52" font-weight="400" text-anchor="start">Base: VILLA 11_OPZ.2.pdf. Accesso scala aperto; nuova porta a scomparsa della lavanderia, da verificare.</text>
+<text x="-50" y="791" font-size="12" fill="#777970" font-weight="400" text-anchor="start">Scala relativa: 1 unità = 1 cm. Tramezzi ricostruiti dal PDF; verificare tolleranze e impianti sul CAD del costruttore.</text>
+<text x="-50" y="812" font-size="12" fill="#777970" font-weight="400" text-anchor="start">Sezione cucina: 399 = 77 (frigo) + 95 (passaggio) + 95 (isola) + 132 (bordo isola–lavanderia), in cm.</text>
+<text x="1140" y="378" font-size="13" fill="#61655d" text-anchor="start">Scarpiera</text><text x="1140" y="396" font-size="15" fill="#292e28" font-weight="700" text-anchor="start">110 × 30 cm</text><text x="-50" y="833" font-size="12" fill="#777970" text-anchor="start">Sgabelli: 117 cm residui se riposti (15 cm sporgenza), 77 cm se occupati (55 cm stimati). Induzione: 83 × 52 cm.</text><text x="1220" y="641" font-size="12" fill="#302b26" font-weight="700" text-anchor="middle">Induzione 83 × 52 cm</text><text x="1220" y="657" font-size="11" fill="#302b26" font-weight="400" text-anchor="middle">Aspirazione integrata</text><text x="450" y="735" font-size="12" fill="#61655d" font-weight="400" text-anchor="middle">46,52 m² = (8,94 × 3,99) + (4,34 × 2,50)</text><text x="1220" y="680" font-size="12" font-weight="700" fill="#302b26" text-anchor="middle">Lavello 86 × 50 cm</text><text x="1220" y="696" font-size="11" font-weight="400" fill="#302b26" text-anchor="middle">Due vasche • base 90 cm</text><text x="1220" y="717" font-size="12" font-weight="700" fill="#302b26" text-anchor="middle">Zona caffè 60 × 60 cm</text><text x="-50" y="854" font-size="12" fill="#575a52">Parete laterale stimata 314 cm: 8 cm di margine + basi 304 cm + 2 cm. Piano continuo dopo il lavello: 210 cm.</text><text x="-50" y="873" font-size="12" fill="#575a52">Lavanderia 200 × 235 cm: 65 cm colonna lav./asciug., 60 cm lavatoio con cesta, 70 cm armadio, 5 cm tolleranze.</text><text x="550" y="550" font-size="10" fill="#302b26" font-weight="400" text-anchor="middle">200 × 235 • 4,70 m²</text><text x="685" y="514" font-size="10" fill="#8b7158" font-weight="700" text-anchor="middle">80</text><text x="681" y="543" font-size="9" fill="#8b7158" font-weight="400" text-anchor="middle" transform="rotate(-90 681 543)">scorrevole</text><text x="-50" y="893" font-size="12" fill="#575a52" font-weight="400" text-anchor="start">Bollitore e VMC nelle posizioni ricostruite dal PDF; verificare controtelaio, sifone, altezze e spazi di manutenzione.</text></svg></template><script>
+const plan=document.getElementById('plan'),status=document.getElementById('status');let mode='zen',svg=null,sel=null,drag=null,changed=false;const offsets=new Map();const buttons=['left','right','up','down'];function setStatus(s){status.textContent=s}function update(){const q=svg.querySelector('#quotes');if(q)q.style.display=changed?'none':'';svg.querySelectorAll('.movable').forEach(g=>{const [x,y]=offsets.get(g.id)||[0,0];if(x||y)g.setAttribute('transform',`translate(${x} ${y})`);else g.removeAttribute('transform');g.classList.toggle('selected',g.id===sel)});buttons.forEach(id=>document.getElementById(id).disabled=!sel)}function show(m){mode=m;drag=null;plan.replaceChildren(document.getElementById(m+'-template').content.cloneNode(true));svg=plan.querySelector('svg');for(const id of ['zen','tech']){const b=document.getElementById(id);b.classList.toggle('active',id===m);b.setAttribute('aria-pressed',String(id===m))}svg.querySelectorAll('.movable').forEach(g=>g.addEventListener('pointerdown',e=>{e.preventDefault();sel=g.id;update();setStatus(g.dataset.label);let p=point(e),o=offsets.get(sel)||[0,0];drag={id:sel,x:p.x,y:p.y,ox:o[0],oy:o[1]};g.setPointerCapture(e.pointerId)}));svg.addEventListener('pointermove',e=>{if(!drag)return;const p=point(e);move(drag.id,Math.round(drag.ox+p.x-drag.x),Math.round(drag.oy+p.y-drag.y))});svg.addEventListener('pointerup',()=>drag=null);svg.addEventListener('pointercancel',()=>drag=null);update()}function point(e){let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}function move(id,x,y){offsets.set(id,[x,y]);changed=[...offsets.values()].some(([x,y])=>x!==0||y!==0);update();const g=svg.querySelector('#'+id);setStatus(g.dataset.label+' | spostamento '+x+' / '+y+' cm')}for(const [id,dx,dy] of [['left',-5,0],['right',5,0],['up',0,-5],['down',0,5]])document.getElementById(id).onclick=()=>{if(sel){const o=offsets.get(sel)||[0,0];move(sel,o[0]+dx,o[1]+dy)}};for(const m of ['zen','tech'])document.getElementById(m).onclick=()=>show(m);document.getElementById('reset').onclick=()=>{offsets.clear();sel=null;changed=false;update();setStatus('Pianta ripristinata.')};function data(){let c=svg.cloneNode(true);c.querySelectorAll('.selected').forEach(g=>g.classList.remove('selected'));return new XMLSerializer().serializeToString(c)}function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}function filename(ext){return 'Villa_11_'+(mode==='zen'?'zenitale':'quotata')+'.'+ext}document.getElementById('svg').onclick=()=>download(new Blob([data()],{type:'image/svg+xml;charset=utf-8'}),filename('svg'));document.getElementById('png').onclick=()=>{let u=URL.createObjectURL(new Blob([data()],{type:'image/svg+xml;charset=utf-8'})),im=new Image(),name=filename('png'),box=svg.viewBox.baseVal,w=box.width,h=box.height;im.onload=()=>{let c=document.createElement('canvas');c.width=2*w;c.height=2*h;let ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{if(b)download(b,name)},'image/png');URL.revokeObjectURL(u)};im.onerror=()=>{URL.revokeObjectURL(u);setStatus('Errore di esportazione. Riprova in un browser aggiornato.')};im.src=u};show('zen');</script></body></html>
